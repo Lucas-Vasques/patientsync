@@ -1,6 +1,5 @@
-Cole exatamente este conteúdo em `docs/api/contrato-api.md`. Apenas organizei e corrigi a formatação das decisões que você já tomou.
 
-```markdown
+
 # Contrato Inicial da API REST — PatientSync
 
 ## Recursos
