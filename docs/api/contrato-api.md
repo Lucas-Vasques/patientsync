@@ -95,7 +95,7 @@ POST /api/agendamentos/
 ```json
 {
   "paciente_id": 1,
-  "data": "16/11/2026",
+  "data": "2026-11-16",
   "horario": "16:00",
   "motivo": "Entrega da devolutiva",
   "status": "agendado"
@@ -108,7 +108,7 @@ POST /api/agendamentos/
 {
   "id": 1,
   "paciente_id": 1,
-  "data": "16/11/2026",
+  "data": "2026-11-16",
   "horario": "16:00",
   "motivo": "Entrega da devolutiva",
   "status": "agendado"
