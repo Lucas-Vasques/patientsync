@@ -5,7 +5,7 @@
 **Ator:** Profissional/Assistente  
 **Objetivo:** Registrar horário, paciente e motivo da consulta.  
 **Pré-condições:** O horário disponível deve ter sido definido entre o paciente e o profissional.  
-**Pós-condições:** O agendamento deve estar registrado no PatientSync e no Apple Calendar.
+**Pós-condições:** O agendamento fica registrado no PatientSync e, se a sincronização for bem-sucedida, também no Apple Calendar.
 
 ### Fluxo principal
 
@@ -30,14 +30,15 @@
 **Ator:** Paciente  
 **Objetivo:** Cancelar a consulta em caso de imprevisto.  
 **Pré-condições:** Deve existir uma consulta agendada para o paciente.  
-**Pós-condições:** O paciente recebe pelo WhatsApp a mensagem "Está bem, veremos você na próxima semana", e um aviso é enviado ao profissional sobre o cancelamento.
+**Pós-condições:** O agendamento fica marcado como cancelado no PatientSync e, se a sincronização for bem-sucedida, atualizado no Apple Calendar. O paciente recebe uma confirmação pelo WhatsApp e o profissional é avisado.
 
 ### Fluxo principal
 
 1. O lembrete é enviado 24 horas antes da consulta.
 2. O paciente seleciona a opção de cancelar a consulta.
-3. O sistema envia a mensagem "Está bem, veremos você na próxima semana".
-4. O sistema envia um aviso ao profissional informando que a consulta foi cancelada.
+3. O sistema marca o agendamento como cancelado no PatientSync e atualiza o evento no Apple Calendar.
+4. O sistema envia a mensagem "Sua consulta foi cancelada.".
+5. O sistema envia um aviso ao profissional informando que a consulta foi cancelada.
 
 ### Fluxos alternativos
 
@@ -47,6 +48,7 @@
 
 1. Se o envio pelo WhatsApp falhar, o sistema registra a falha e avisa o profissional/assistente no PatientSync.
 2. O cancelamento não é considerado confirmado enquanto o sistema não receber a ação de cancelamento do paciente.
+3. Se a atualização no Apple Calendar falhar, o cancelamento permanece registrado no PatientSync e o profissional é avisado.
 
 ---
 
@@ -77,7 +79,7 @@
 **Ator:** Profissional/Assistente  
 **Objetivo:** Alterar dados do agendamento.  
 **Pré-condições:** O agendamento deve estar registrado e salvo no sistema.  
-**Pós-condições:** Os dados alterados devem estar salvos no PatientSync e atualizados no Apple Calendar.
+**Pós-condições:** Os dados alterados ficam salvos no PatientSync e, se a sincronização for bem-sucedida, atualizados no Apple Calendar.
 
 ### Fluxo principal
 
@@ -101,7 +103,7 @@
 **Ator:** Profissional/Assistente  
 **Objetivo:** Remover um agendamento.  
 **Pré-condições:** O agendamento deve estar registrado no sistema.  
-**Pós-condições:** O agendamento deve ser removido do PatientSync e do Apple Calendar.
+**Pós-condições:** O agendamento é removido do PatientSync e, se a sincronização for bem-sucedida, também do Apple Calendar.
 
 ### Fluxo principal
 
