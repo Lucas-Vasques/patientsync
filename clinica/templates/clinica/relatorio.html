@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatientSync | Relatório</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #19332f; background: #f3f7f6; }
+header { background: #164e48; color: white; padding: 1rem max(1rem, calc((100vw - 1040px)/2)); font-weight: 700; }
+main { max-width: 1080px; margin: 1.5rem auto; padding: 0 1rem; }
+h1 { margin: 0 0 .25rem; font-size: 1.75rem; }
+p { margin: .25rem 0 1rem; }
+.panel { background: white; border: 1px solid #d7e3df; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem; }
+.field { flex: 1 1 155px; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+input, select, button { font: inherit; padding: .5rem .7rem; border: 1px solid #aabeb8; border-radius: 5px; }
+input, select { width: 100%; background: white; }
+button { background: #176c60; color: white; cursor: pointer; border-color: #176c60; }
+a { color: #176c60; }
+.errorlist { color: #a32020; padding-left: 1.3rem; margin: .25rem 0; }
+.totais { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: .75rem; }
+.totais div { background: white; border: 1px solid #d7e3df; border-radius: 8px; padding: 1rem; }
+.totais strong { display: block; font-size: 1.8rem; color: #176c60; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .65rem; border-bottom: 1px solid #d7e3df; vertical-align: top; }
+th { background: #e7f0ed; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1rem; }
+@media print {
+  body { background: white; color: black; font-size: 11pt; }
+  header { background: white; color: black; padding: 0; }
+  main { margin: 0; padding: 0; max-width: none; }
+  .no-print { display: none !important; }
+  .panel, .totais div { border: 1px solid #bbb; }
+  .table-wrap { overflow: visible; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header>PatientSync</header>
+<main>
+<h1>Relatório de agendamentos</h1>
+<p>Consulte e imprima os registros por período e situação.</p>
+<section class="panel no-print">
+<form method="get">
+{% for field in form %}
+<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+{% endfor %}
+<button type="submit">Filtrar</button>
+<a href="{% url 'relatorio' %}">Limpar</a>
+</form>
+{{ form.non_field_errors }}
+</section>
+{% if not form.errors %}
+<p>Período: {{ form.cleaned_data.inicio|date:"d/m/Y"|default:"Sem início" }} a {{ form.cleaned_data.fim|date:"d/m/Y"|default:"Sem fim" }} | Status: {{ form.cleaned_data.status|default:"Todos" }}</p>
+<section class="totais" aria-label="Totais dos registros filtrados">
+<div>Total<strong>{{ totais.total }}</strong></div>
+<div>Agendados<strong>{{ totais.agendados }}</strong></div>
+<div>Cancelados<strong>{{ totais.cancelados }}</strong></div>
+</section>
+<section class="panel table-wrap">
+<table>
+<thead><tr><th>Data</th><th>Horário</th><th>Paciente</th><th>Status</th></tr></thead>
+<tbody>
+{% for item in registros %}
+<tr><td>{{ item.data|date:"d/m/Y" }}</td><td>{{ item.horario|time:"H:i" }}</td><td>{{ item.paciente.nome }}</td><td>{{ item.get_status_display }}</td></tr>
+{% empty %}
+<tr><td colspan="4">Nenhum agendamento encontrado.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+<div class="actions no-print"><button type="button" onclick="window.print()">Imprimir / salvar em PDF</button></div>
+{% endif %}
+</main>
+</body>
+</html>
