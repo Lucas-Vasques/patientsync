@@ -1,25 +1,33 @@
 # Apresentação — PatientSync
 
-## Materiais
+## 1. Materiais
 
-- [Slides](slides.html) — baixar o HTML e abrir no navegador; avançar com as setas.
-- [Slides — leitura no GitHub](slides.md)
-- [Diagrama de arquitetura — fase 1](../arquitetura/diagrama-arquitetura.pdf)
+- [Slides (HTML)](slides.html) — baixar o arquivo pelo GitHub e abrir no navegador. Usar as setas para navegar.
+- [Slides — leitura direta no GitHub](slides.md)
+- [Arquitetura — diagrama da fase 1](../arquitetura/diagrama-arquitetura.pdf)
 - [Modelo de dados](../modelagem/banco-de-dados/modelo-dados.png)
 - [Identidade visual](../prototipos/foundation-board.png)
 
-## Aplicação
+## 2. Aplicação
 
 URL pública: pendente de publicação.
 
-Ambiente local (servidor em execução): [Login](http://127.0.0.1:8000/login/) · [Pacientes](http://127.0.0.1:8000/) · [Agenda](http://127.0.0.1:8000/agenda/) · [Relatório](http://127.0.0.1:8000/relatorio/).
+Ambiente local, com servidor em execução: [Login](http://127.0.0.1:8000/login/) · [Pacientes](http://127.0.0.1:8000/) · [Agenda](http://127.0.0.1:8000/agenda/) · [Relatório](http://127.0.0.1:8000/relatorio/).
 
-## Código e evidências
+## 3. Código-fonte
 
-| Tema | Material |
+| Tema | Acesso direto |
 |---|---|
-| Dados | [Models](../../clinica/models.py) |
-| Interface | [Forms](../../clinica/forms.py) · [Views](../../clinica/views.py) · [Templates](../../clinica/templates/clinica) |
-| API REST | [Contrato](../api/contrato-api.md) · [Rotas](../../clinica/api_urls.py) · [ViewSets](../../clinica/api.py) · [Serializers](../../clinica/serializers.py) |
-| Relatório | [View](../../clinica/relatorio.py) · [Template](../../clinica/templates/clinica/relatorio.html) |
-| Testes | [Resultado](validacao.md) · [API](../../clinica/test_api.py) · [Relatório](../../clinica/test_relatorio.py) · [Telas](../../clinica/tests.py) |
+| Arquitetura | [Configurações](../../config/settings.py) · [URLs](../../config/urls.py) |
+| Dados | [Paciente](../../clinica/models.py#L3-L12) · [Agendamento e restrições](../../clinica/models.py#L14-L56) |
+| Formulários | [Cadastro e validação](../../clinica/forms.py#L6-L47) |
+| CRUD e busca | [Listagens](../../clinica/views.py#L11-L42) · [Cadastro e edição](../../clinica/views.py#L45-L81) · [Exclusão](../../clinica/views.py#L84-L117) |
+| Interface | [Templates](../../clinica/templates/clinica) · [CSS](../../clinica/static/clinica/style.css) |
+| API REST | [Contrato](../api/contrato-api.md) · [Router](../../clinica/api_urls.py#L1-L9) · [Autenticação](../../clinica/api.py#L12-L15) · [ViewSets](../../clinica/api.py#L18-L85) · [Serializers](../../clinica/serializers.py) |
+| Validação da API | [Status inicial e conflito de horário](../../clinica/serializers.py#L26-L48) · [Transação](../../clinica/api.py#L71-L85) |
+| Relatório | [Filtros](../../clinica/relatorio.py#L9-L20) · [Consulta e indicadores](../../clinica/relatorio.py#L22-L46) · [Template e impressão](../../clinica/templates/clinica/relatorio.html) |
+
+## 4. Evidências
+
+- [Resultado dos 15 testes](validacao.md)
+- [Testes da API](../../clinica/test_api.py) · [Testes do relatório](../../clinica/test_relatorio.py) · [Testes das telas](../../clinica/tests.py)
