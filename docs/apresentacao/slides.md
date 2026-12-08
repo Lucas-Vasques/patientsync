@@ -83,11 +83,3 @@ Filtros por período e status. Indicadores: total, agendados e cancelados. Impre
 - Revalidação SAST e DAST: pendentes.
 
 [Evidências](../seguranca/README.md)
-
-## 10 — Decisões e conclusão
-
-- SQLite simplificou a configuração e a validação local.
-- Django e DRF permitem compartilhar a lógica e os dados entre interface e API.
-- BrasilAPI substituiu a tentativa não concluída de integração com WhatsApp; cancelamento permanece manual.
-- Validações e testes protegem os fluxos críticos; não substituem análises de segurança.
-- Aprendizados: integração de componentes, versionamento, tratamento de falhas e verificação.
