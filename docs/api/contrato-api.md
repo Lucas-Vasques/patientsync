@@ -237,7 +237,7 @@ Os testes abrangem:
 
 ## Resultado da validação local
 
-- Testes automatizados da API na versão anterior: 6 de 6 aprovados. A nova regra de status inicial possui teste adicional, com revalidação pendente.
+- Testes automatizados da API: 7 de 7 aprovados na execução local informada em 08/12/2026 (commit 72df657).
 - Consulta de pacientes autenticada: HTTP 200.
 - Consulta de agendamentos autenticada: HTTP 200.
 - Requisição sem autenticação: HTTP 401.
