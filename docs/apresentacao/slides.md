@@ -69,12 +69,25 @@ Filtros por período e status. Indicadores: total, agendados e cancelados. Impre
 
 [Integração externa](../integracao/brasilapi.md) — consulta e cadastro em feriado validados localmente.
 
-## 8 — Segurança e publicação
+## 8 — Publicação
+
+- [PythonAnywhere — endereço informado](https://nicolas1.pythonanywhere.com).
+- HTTPS, DEBUG desativado e SQLite em armazenamento persistente, conforme informado pelo responsável.
+- Variáveis de ambiente para segredos e configurações.
+- Atualização e verificação da versão consolidada na hospedagem: pendentes.
+
+## 9 — Segurança
 
 - Bandit inicial: 1 achado baixo (chave no código); configuração atual por variável de ambiente.
 - pip-audit inicial: nenhuma vulnerabilidade conhecida encontrada naquela execução.
-- Hospedagem inicial: [PythonAnywhere](https://nicolas1.pythonanywhere.com); atualização e verificação da versão consolidada pendentes.
 - Revalidação SAST e DAST: pendentes.
 
 [Evidências](../seguranca/README.md)
 
+## 10 — Decisões e conclusão
+
+- SQLite simplificou a configuração e a validação local.
+- Django e DRF permitem compartilhar a lógica e os dados entre interface e API.
+- BrasilAPI substituiu a tentativa não concluída de integração com WhatsApp; cancelamento permanece manual.
+- Validações e testes protegem os fluxos críticos; não substituem análises de segurança.
+- Aprendizados: integração de componentes, versionamento, tratamento de falhas e verificação.
