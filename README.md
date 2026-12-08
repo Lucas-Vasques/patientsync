@@ -9,7 +9,7 @@ O PatientSync é uma aplicação web destinada a profissionais de clínica. O pr
 
 ## Estado do projeto
 
-Fase 2 — base funcional integrada e validada localmente em 08/12/2026.
+Fase 2 — validação local em 08/12/2026.
 
 **[Abrir central da apresentação](docs/apresentacao/README.md)**
 
@@ -23,8 +23,6 @@ Fase 2 — base funcional integrada e validada localmente em 08/12/2026.
 | Banco de dados | SQLite nesta versão; armazenamento persistente na hospedagem a confirmar |
 | Hospedagem HTTPS e análises SAST/DAST | Pendentes de comprovação |
 
-A versão integrada está disponível na branch `main`. Integração externa, hospedagem e análises de segurança permanecem pendentes.
-
 ## Tecnologias
 
 - Python e Django
@@ -33,11 +31,11 @@ A versão integrada está disponível na branch `main`. Integração externa, ho
 - HTML e CSS com Django Templates
 - Git e GitHub
 
-As dependências estão em [requirements.txt](requirements.txt). O plano de integração externa original permanece arquivado na documentação da fase 1.
+Dependências: [requirements.txt](requirements.txt).
 
 ## Execução local
 
-Use um banco SQLite novo de demonstração. Se já utilizou a migration 0002 da versão intermediária, faça backup do banco antigo antes de trocar de branch; não aplique esta versão sobre ele. Nesta integração foi mantido o modelo e a migration 0001 originais para preservar a regra de horários únicos.
+Utilize um banco SQLite novo. Se houver um banco da versão intermediária com a migration 0002 aplicada, preserve-o em backup e utilize outro arquivo SQLite nesta versão.
 
 ```bash
 python -m venv .venv
@@ -76,8 +74,6 @@ Na versão integrada (commit `72df657`), foram executados 15 testes com sucesso:
 python manage.py test
 ```
 
-A validação de segurança e a reexecução dos testes após a integração externa continuam pendentes.
-
 **Aplicação publicada:** URL ainda não confirmada.
 
 ## Documentação
@@ -89,8 +85,6 @@ A validação de segurança e a reexecução dos testes após a integração ext
 - [Plano de integração externa](docs/api/integracao-externa.md)
 - [Protótipo da agenda](docs/prototipos/agenda.png) · [Protótipo de pacientes](docs/prototipos/pacientes.png)
 - [Planejamento inicial](docs/planejamento/planejamento.md) · [Issues](https://github.com/Lucas-Vasques/patientsync/issues)
-
-Os documentos e arquivos editáveis da primeira fase permanecem em `docs/`. As alterações de escopo e arquitetura deverão ser registradas pelo grupo após a integração.
 
 ## Integrantes
 
