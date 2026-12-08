@@ -9,7 +9,7 @@ O PatientSync é uma aplicação web destinada a profissionais de clínica. A ve
 
 ## Estado do projeto
 
-Fase 2 — validação local em 08/12/2026.
+Fase 2 — integração externa incorporada; validação final pendente.
 
 **[Abrir central da apresentação](docs/apresentacao/README.md)**
 
@@ -19,9 +19,10 @@ Fase 2 — validação local em 08/12/2026.
 | API REST de pacientes e agendamentos | Integrada; 7 testes aprovados |
 | Relatório com filtros e impressão | Integrado; 4 testes aprovados |
 | Telas de pacientes, agenda, busca e login | Integrados; 4 testes aprovados e validação manual informada |
-| Integração externa | Em desenvolvimento; Twilio não concluída |
+| Integração externa | BrasilAPI conectada à agenda; testes e demonstração ao vivo pendentes |
 | Banco de dados | SQLite nesta versão; armazenamento persistente na hospedagem a confirmar |
-| Hospedagem HTTPS e análises SAST/DAST | Pendentes de comprovação |
+| Segurança | Bandit e pip-audit iniciais registrados; revalidação e DAST pendentes |
+| Hospedagem HTTPS | URL pública pendente |
 
 ## Tecnologias
 
@@ -29,6 +30,7 @@ Fase 2 — validação local em 08/12/2026.
 - Django REST Framework
 - Banco relacional: SQLite
 - HTML e CSS com Django Templates
+- requests e BrasilAPI (feriados nacionais)
 - Git e GitHub
 
 Dependências: [requirements.txt](requirements.txt).
@@ -60,7 +62,7 @@ python manage.py runserver
 
 Endereço local: http://127.0.0.1:8000/ — entre com a conta de demonstração criada. Para produção, definir DEBUG=False, hosts e origens confiáveis, HTTPS, chave nova, armazenamento persistente (SQLITE_PATH se necessário) e servir os arquivos estáticos coletados.
 
-Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configuração, as migrations e os testes foram validados localmente em SQLite.
+Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configuração, as migrations e os 15 testes anteriores foram validados localmente em SQLite; reexecutar após a integração externa.
 
 ## API e testes
 
@@ -74,7 +76,11 @@ Na versão integrada (commit `72df657`), foram executados 15 testes com sucesso:
 python manage.py test
 ```
 
+Foram adicionados cinco testes da integração externa, ainda sem execução confirmada.
+
 **Aplicação publicada:** URL ainda não confirmada.
+
+[Integração BrasilAPI](docs/integracao/brasilapi.md) · [Evidências de segurança](docs/seguranca/README.md)
 
 ## Documentação
 
@@ -96,7 +102,7 @@ python manage.py test
 
 ## Uso de inteligência artificial
 
-Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
+Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração externa, testes e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
 
 ## Condições de uso
 

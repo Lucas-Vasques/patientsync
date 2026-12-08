@@ -54,7 +54,13 @@ Resposta esperada: HTTP 200 e JSON com dados fictícios. Não armazenar ou proje
 | Validação da API | [Status inicial e conflito de horário](../../clinica/serializers.py#L26-L48) · [Transação](../../clinica/api.py#L71-L85) |
 | Relatório | [Filtros](../../clinica/relatorio.py#L9-L20) · [Consulta e indicadores](../../clinica/relatorio.py#L22-L46) · [Template e impressão](../../clinica/templates/clinica/relatorio.html) |
 
-## 5. Evidências
+## 5. Integração externa
 
-- [Resultado dos 15 testes](validacao.md)
-- [Testes da API](../../clinica/test_api.py) · [Testes do relatório](../../clinica/test_relatorio.py) · [Testes das telas](../../clinica/tests.py)
+- [BrasilAPI](../integracao/brasilapi.md) · [Código](../../clinica/feriados.py) · [Registro da tentativa Twilio](../integracao/twilio-resultado.md).
+- Na agenda, filtrar por `25/12/2026` para demonstrar o alerta; também há aviso ao salvar consulta ativa em feriado. A integração deve ser validada ao vivo.
+
+## 6. Evidências
+
+- [Resultado dos 15 testes da versão anterior](validacao.md)
+- [Testes da API](../../clinica/test_api.py) · [Testes do relatório](../../clinica/test_relatorio.py) · [Testes das telas](../../clinica/tests.py) · [Testes da integração externa](../../clinica/test_feriados.py)
+- [Segurança: SAST, dependências e DAST](../seguranca/README.md)

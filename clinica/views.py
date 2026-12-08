@@ -4,8 +4,19 @@ from django.db import IntegrityError, transaction
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 
+from .feriados import ConsultaFeriadosIndisponivel, nome_do_feriado
 from .forms import AgendamentoForm, BuscaForm, FiltroAgendaForm, PacienteForm
 from .models import Agendamento, Paciente
+
+    
+def _avisar_feriado(request, data):
+    try:
+        nome = nome_do_feriado(data)
+    except ConsultaFeriadosIndisponivel:
+        messages.warning(request, "Não foi possível consultar feriados. Verifique a data manualmente.")
+    else:
+        if nome:
+            messages.warning(request, f"Feriado nacional: {nome}. Verifique o funcionamento da clínica.")
 
 
 @login_required
@@ -35,6 +46,7 @@ def agenda(request):
         )
         if filtro.cleaned_data["data"]:
             registros = registros.filter(data=filtro.cleaned_data["data"])
+            _avisar_feriado(request, filtro.cleaned_data["data"])
 
     return render(request, "clinica/agenda.html", {
         "registros": registros,
@@ -72,6 +84,8 @@ def salvar_agendamento(request, pk=None):
         except IntegrityError:
             form.add_error("horario", "Não foi possível salvar. Verifique a disponibilidade.")
         else:
+            if form.instance.status == "agendado":
+                _avisar_feriado(request, form.instance.data)
             return redirect("agenda")
 
     return render(request, "clinica/formulario.html", {
