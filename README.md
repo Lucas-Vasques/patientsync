@@ -3,7 +3,7 @@
 **CEUB — Ciência da Computação — Desenvolvimento Web**  
 **Professor:** Felippe Pires Ferreira
 
-O PatientSync é uma aplicação web destinada a profissionais de clínica. O projeto busca reduzir os blocos vazios de tempo causados por pacientes que esquecem de comparecer às consultas ou de cancelar seus agendamentos.
+O PatientSync é uma aplicação web destinada a profissionais de clínica. A versão atual centraliza cadastros, agenda, busca, cancelamento manual, API REST e relatórios para auxiliar o planejamento de consultas.
 
 [Identidade visual](docs/prototipos/foundation-board.png)
 
@@ -80,9 +80,9 @@ python manage.py test
 
 - [Documento de visão](docs/visao/visao.md)
 - [Casos de uso](docs/modelagem/casos-de-uso/especificacoes-casos-de-uso.md) · [Diagrama](docs/modelagem/casos-de-uso/diagrama-casos-de-uso.pdf)
-- [Arquitetura](docs/arquitetura/arquitetura.md) · [Diagrama](docs/arquitetura/diagrama-arquitetura.pdf)
+- [Arquitetura da fase 1](docs/arquitetura/arquitetura.md) · [Diagrama](docs/arquitetura/diagrama-arquitetura.pdf)
 - [Modelo de dados](docs/modelagem/banco-de-dados/modelo-dados.png)
-- [Plano de integração externa](docs/api/integracao-externa.md)
+- [Plano de integração externa da fase 1](docs/api/integracao-externa.md)
 - [Protótipo da agenda](docs/prototipos/agenda.png) · [Protótipo de pacientes](docs/prototipos/pacientes.png)
 - [Planejamento inicial](docs/planejamento/planejamento.md) · [Issues](https://github.com/Lucas-Vasques/patientsync/issues)
 
@@ -98,6 +98,6 @@ python manage.py test
 
 Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
 
-## Licença
+## Condições de uso
 
 Projeto desenvolvido para fins acadêmicos na disciplina de Desenvolvimento Web do CEUB.
