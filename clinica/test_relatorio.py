@@ -27,14 +27,14 @@ class RelatorioTests(TestCase):
 
     def test_filtros(self):
         self.client.force_login(self.usuario)
-        resposta = self.client.get(self.url, {"inicio": "2026-12-09", "fim": "2026-12-10", "status": "cancelado"})
+        resposta = self.client.get(self.url, {"inicio": "09/12/2026", "fim": "10/12/2026", "status": "cancelado"})
         self.assertEqual(resposta.status_code, 200)
         self.assertEqual(resposta.context["totais"], {"total": 1, "agendados": 0, "cancelados": 1})
         self.assertEqual(resposta.context["registros"].get().data, date(2026, 12, 10))
 
     def test_filtro_invalido(self):
         self.client.force_login(self.usuario)
-        for filtros in [{"inicio": "2026-12-11", "fim": "2026-12-09"}, {"inicio": "abc"}, {"status": "invalido"}]:
+        for filtros in [{"inicio": "11/12/2026", "fim": "09/12/2026"}, {"inicio": "abc"}, {"status": "invalido"}]:
             with self.subTest(filtros=filtros):
                 resposta = self.client.get(self.url, filtros)
                 self.assertEqual(resposta.status_code, 400)

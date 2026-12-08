@@ -29,6 +29,11 @@ class AgendamentoSerializer(serializers.ModelSerializer):
         horario = attrs.get("horario", getattr(atual, "horario", None))
         status = attrs.get("status", getattr(atual, "status", "agendado"))
 
+        if atual is None and status != "agendado":
+            raise serializers.ValidationError({
+                "status": "Um novo agendamento deve iniciar como agendado."
+            })
+
         if status == "agendado" and data is not None and horario is not None:
             ocupados = Agendamento.objects.filter(
                 data=data, horario=horario, status="agendado"

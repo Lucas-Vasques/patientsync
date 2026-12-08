@@ -84,3 +84,14 @@ class PatientSyncAPITests(APITestCase):
         resposta = self.client.delete(f"{self.pacientes}{self.paciente.pk}/")
         self.assertEqual(resposta.status_code, 400)
         self.assertTrue(Paciente.objects.filter(pk=self.paciente.pk).exists())
+
+    def test_status_inicial_agendado(self):
+        resposta = self.client.post(self.agenda, {
+            **self.dados, "status": "cancelado",
+        }, format="json")
+        self.assertEqual(resposta.status_code, 400)
+        self.assertEqual(Agendamento.objects.count(), 0)
+        dados = {campo: valor for campo, valor in self.dados.items() if campo != "status"}
+        resposta = self.client.post(self.agenda, dados, format="json")
+        self.assertEqual(resposta.status_code, 201, resposta.data)
+        self.assertEqual(resposta.data["status"], "agendado")

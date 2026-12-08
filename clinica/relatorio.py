@@ -7,8 +7,8 @@ from .models import Agendamento
 
 
 class FiltroRelatorio(forms.Form):
-    inicio = forms.DateField(required=False, label="Data inicial", input_formats=["%Y-%m-%d"], widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"))
-    fim = forms.DateField(required=False, label="Data final", input_formats=["%Y-%m-%d"], widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"))
+    inicio = forms.DateField(required=False, label="Data inicial (DD/MM/AAAA)", input_formats=["%d/%m/%Y"], widget=forms.DateInput(attrs={"placeholder": "DD/MM/AAAA", "maxlength": 10}, format="%d/%m/%Y"))
+    fim = forms.DateField(required=False, label="Data final (DD/MM/AAAA)", input_formats=["%d/%m/%Y"], widget=forms.DateInput(attrs={"placeholder": "DD/MM/AAAA", "maxlength": 10}, format="%d/%m/%Y"))
     status = forms.ChoiceField(required=False, choices=[("", "Todos"), *Agendamento.STATUS])
 
     def clean(self):

@@ -129,6 +129,7 @@ GET /api/agendamentos/?data=2026-12-09&status=agendado
 - Horário: `HH:MM` ou `HH:MM:SS` na requisição.
 - Horário retornado: `HH:MM:SS`.
 - Status permitidos: `agendado` e `cancelado`.
+- Na criação (POST), o status padrão é `agendado`; enviar `cancelado` retorna HTTP 400. Alterações de status são feitas após a criação.
 
 ### Exemplo de requisição
 
@@ -236,7 +237,7 @@ Os testes abrangem:
 
 ## Resultado da validação local
 
-- Testes automatizados da API: 6 de 6 aprovados.
+- Testes automatizados da API na versão anterior: 6 de 6 aprovados. A nova regra de status inicial possui teste adicional, com revalidação pendente.
 - Consulta de pacientes autenticada: HTTP 200.
 - Consulta de agendamentos autenticada: HTTP 200.
 - Requisição sem autenticação: HTTP 401.
