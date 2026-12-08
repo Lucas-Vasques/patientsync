@@ -10,7 +10,7 @@
 
 ## 2. Aplicação
 
-URL pública: pendente de publicação.
+URL pública informada: [PatientSync](https://nicolas1.pythonanywhere.com). Atualização da versão consolidada e verificação pública pendentes.
 
 Ambiente local, com servidor em execução: [Login](http://127.0.0.1:8000/login/) · [Pacientes](http://127.0.0.1:8000/) · [Agenda](http://127.0.0.1:8000/agenda/) · [Relatório](http://127.0.0.1:8000/relatorio/).
 
@@ -48,7 +48,7 @@ Resposta esperada: HTTP 200 e JSON com dados fictícios. Não armazenar ou proje
 | Arquitetura | [Configuração do banco](../../config/settings.py#L62-L67) · [URLs](../../config/urls.py) |
 | Dados | [Paciente](../../clinica/models.py#L3-L12) · [Agendamento e restrições](../../clinica/models.py#L14-L56) |
 | Formulários | [Cadastro e validação](../../clinica/forms.py#L6-L47) |
-| CRUD e busca | [Listagens](../../clinica/views.py#L11-L42) · [Cadastro e edição](../../clinica/views.py#L45-L81) · [Exclusão](../../clinica/views.py#L84-L117) |
+| CRUD e busca | [Listagens, cadastro, edição e exclusão](../../clinica/views.py) |
 | Interface | [Templates](../../clinica/templates/clinica) · [CSS](../../clinica/static/clinica/style.css) |
 | API REST | [Contrato](../api/contrato-api.md) · [Router](../../clinica/api_urls.py#L1-L9) · [Autenticação](../../clinica/api.py#L12-L15) · [ViewSets](../../clinica/api.py#L18-L85) · [Serializers](../../clinica/serializers.py) |
 | Validação da API | [Status inicial e conflito de horário](../../clinica/serializers.py#L26-L48) · [Transação](../../clinica/api.py#L71-L85) |
@@ -57,10 +57,10 @@ Resposta esperada: HTTP 200 e JSON com dados fictícios. Não armazenar ou proje
 ## 5. Integração externa
 
 - [BrasilAPI](../integracao/brasilapi.md) · [Código](../../clinica/feriados.py) · [Registro da tentativa Twilio](../integracao/twilio-resultado.md).
-- Na agenda, filtrar por `25/12/2026` para demonstrar o alerta; também há aviso ao salvar consulta ativa em feriado. A integração deve ser validada ao vivo.
+- Na agenda, filtrar por `25/12/2026` para demonstrar o alerta; também há aviso ao salvar consulta ativa em feriado. A integração foi validada localmente; repetir na hospedagem.
 
 ## 6. Evidências
 
-- [Resultado dos 15 testes da versão anterior](validacao.md)
+- [Resultado dos 20 testes](validacao.md)
 - [Testes da API](../../clinica/test_api.py) · [Testes do relatório](../../clinica/test_relatorio.py) · [Testes das telas](../../clinica/tests.py) · [Testes da integração externa](../../clinica/test_feriados.py)
 - [Segurança: SAST, dependências e DAST](../seguranca/README.md)

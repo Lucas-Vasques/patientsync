@@ -9,7 +9,7 @@ O PatientSync é uma aplicação web destinada a profissionais de clínica. A ve
 
 ## Estado do projeto
 
-Fase 2 — integração externa incorporada; validação final pendente.
+Fase 2 — funcionalidades integradas e validadas localmente em 08/12/2026.
 
 **[Abrir central da apresentação](docs/apresentacao/README.md)**
 
@@ -19,10 +19,10 @@ Fase 2 — integração externa incorporada; validação final pendente.
 | API REST de pacientes e agendamentos | Integrada; 7 testes aprovados |
 | Relatório com filtros e impressão | Integrado; 4 testes aprovados |
 | Telas de pacientes, agenda, busca e login | Integrados; 4 testes aprovados e validação manual informada |
-| Integração externa | BrasilAPI conectada à agenda; testes e demonstração ao vivo pendentes |
-| Banco de dados | SQLite nesta versão; armazenamento persistente na hospedagem a confirmar |
+| Integração externa | BrasilAPI conectada à agenda; 5 testes e demonstração local aprovados |
+| Banco de dados | SQLite; disco persistente informado na hospedagem |
 | Segurança | Bandit e pip-audit iniciais registrados; revalidação e DAST pendentes |
-| Hospedagem HTTPS | URL pública pendente |
+| Hospedagem HTTPS | Publicação inicial informada; atualização e validação da versão consolidada pendentes |
 
 ## Tecnologias
 
@@ -62,7 +62,7 @@ python manage.py runserver
 
 Endereço local: http://127.0.0.1:8000/ — entre com a conta de demonstração criada. Para produção, definir DEBUG=False, hosts e origens confiáveis, HTTPS, chave nova, armazenamento persistente (SQLITE_PATH se necessário) e servir os arquivos estáticos coletados.
 
-Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configuração, as migrations e os 15 testes anteriores foram validados localmente em SQLite; reexecutar após a integração externa.
+Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configuração, as migrations e os 20 testes foram validados localmente em SQLite.
 
 ## API e testes
 
@@ -70,15 +70,13 @@ Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configur
 - Endpoints: `/api/pacientes/` e `/api/agendamentos/`, com autenticação por token.
 - Relatório: `/relatorio/`, com autenticação por sessão.
 
-Na versão integrada (commit `72df657`), foram executados 15 testes com sucesso: 7 da API, 4 do relatório e 4 das telas. A interface foi verificada manualmente com dados fictícios. [Registro da validação](docs/apresentacao/validacao.md).
+Na versão consolidada (commit `4f2e0cf`), foram aprovados 20 testes: 7 da API REST, 5 da BrasilAPI, 4 do relatório e 4 das telas. A consulta real de feriados e o cadastro em feriado foram verificados localmente. [Registro da validação](docs/apresentacao/validacao.md).
 
 ```bash
 python manage.py test
 ```
 
-Foram adicionados cinco testes da integração externa, ainda sem execução confirmada.
-
-**Aplicação publicada:** URL ainda não confirmada.
+**Aplicação publicada:** [PatientSync](https://nicolas1.pythonanywhere.com) — endereço informado pelo responsável pela hospedagem; atualização para a versão consolidada e validação pública pendentes.
 
 [Integração BrasilAPI](docs/integracao/brasilapi.md) · [Evidências de segurança](docs/seguranca/README.md)
 
@@ -102,7 +100,7 @@ Foram adicionados cinco testes da integração externa, ainda sem execução con
 
 ## Uso de inteligência artificial
 
-Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração externa, testes e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
+Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração externa e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
 
 ## Condições de uso
 

@@ -1,26 +1,41 @@
 # Validação local — 08/12/2026
 
-Código validado: [commit 72df657](https://github.com/Lucas-Vasques/patientsync/commit/72df65776f1207ca3851fdbffb4f00f793faf858), integrado pelo [PR #11](https://github.com/Lucas-Vasques/patientsync/pull/11).
+Código validado: [commit 4f2e0cf](https://github.com/Lucas-Vasques/patientsync/commit/4f2e0cff23ab1ea26d5dc2164e3ff6c05ded00d0), integrado pelo [PR #12](https://github.com/Lucas-Vasques/patientsync/pull/12).
 
-Execução local em ambiente SQLite novo:
+## Testes automatizados
+
+Resultado da execução local em SQLite:
 
 ```text
+Found 20 test(s).
 System check identified no issues (0 silenced).
-Ran 15 tests in 1.495s
+Ran 20 tests in 1.643s
 
 OK
-Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
 ```
 
 | Grupo | Aprovados |
 |---|---:|
 | API REST | 7/7 |
+| BrasilAPI (respostas HTTP simuladas) | 5/5 |
 | Relatório | 4/4 |
 | Login, CRUD e formulários | 4/4 |
-| Total | 15/15 |
+| Total | 20/20 |
 
-Verificações anteriores: models e migrations consistentes; migrations aplicadas com sucesso. Verificação manual informada: login, pacientes, agenda, relatório, impressão e logout; correções de data/horário e status inicial confirmadas.
+Os testes da integração externa cobrem feriados, data comum, cache, timeout, HTTP 429 e resposta inválida. As mensagens de indisponibilidade durante os testes são intencionais.
 
-Reprodução: `python manage.py test -v 2`, após configurar o ambiente e instalar dependências conforme o README.
+## Verificação manual
 
-Registro de execução local (não é log de CI). Não comprova hospedagem, integração externa, SAST ou DAST.
+Verificações locais confirmadas por capturas de tela fornecidas pelo grupo:
+
+| Operação | Resultado |
+|---|---|
+| Filtrar agenda em 25/12/2026 | Aviso: Feriado nacional: Natal. |
+| Filtrar agenda em 24/12/2026 | Sem aviso de feriado. |
+| Cadastrar consulta fictícia em 25/12/2026 às 09:00 | Registro salvo como Agendado e aviso de Natal exibido. |
+
+A versão anterior também foi verificada quanto a login, pacientes, agenda, relatório, impressão e logout. Models e migrations estavam consistentes.
+
+Reprodução: `python manage.py test -v 2`, após configurar o ambiente conforme o README.
+
+Registro de execução local e verificação manual, não log de CI. Atualização e validação da hospedagem, revalidação SAST, análise de dependências e DAST permanecem pendentes.
