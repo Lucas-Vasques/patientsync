@@ -9,26 +9,26 @@ O PatientSync é uma aplicação web destinada a profissionais de clínica. O pr
 
 ## Estado do projeto
 
-Fase 2 em desenvolvimento — 07/12/2026.
+Fase 2 em integração — 08/12/2026.
 
 | Funcionalidade | Situação |
 |---|---|
-| Base Django, models e migrations | Na main |
-| API REST de pacientes e agendamentos | Implementada e testada localmente; PR #10 |
-| Relatório com filtros e impressão | Implementado e testado localmente; PR #10 |
-| Telas de pacientes, agenda, busca e login | Pendentes de publicação |
+| Base Django, models e migrations | Integrados nesta branch |
+| API REST de pacientes e agendamentos | Implementada; testes da versão anterior aprovados |
+| Relatório com filtros e impressão | Implementado; testes da versão anterior aprovados |
+| Telas de pacientes, agenda, busca e login | Implementados; validação integrada pendente |
 | Integração WhatsApp (Twilio) | Planejada |
 | Sincronização Apple Calendar (CalDAV) | Planejada |
-| Configuração definitiva do banco e segurança | Pendente |
+| Banco de dados | SQLite nesta versão; armazenamento persistente na hospedagem a confirmar |
 | Hospedagem HTTPS e análises SAST/DAST | Pendentes de comprovação |
 
-A [PR #10](https://github.com/Lucas-Vasques/patientsync/pull/10) contém a implementação da API e do relatório. Ainda não foi integrada à main.
+Esta branch integra o CRUD e login do Mateus com a API e relatório do [PR #10](https://github.com/Lucas-Vasques/patientsync/pull/10). Integração externa, publicação e análises de segurança ainda pendentes.
 
 ## Tecnologias
 
 - Python e Django
-- Django REST Framework (branch feat/api-rest)
-- Banco relacional: PostgreSQL configurado no repositório; SQLite utilizado nos testes locais
+- Django REST Framework
+- Banco relacional: SQLite
 - HTML e CSS com Django Templates
 - Git e GitHub
 
@@ -36,46 +36,52 @@ As dependências estão em [requirements.txt](requirements.txt). Twilio e CalDAV
 
 ## Execução local
 
-A configuração compartilhada do banco ainda não está finalizada. O PostgreSQL atualmente configurado utiliza as variáveis `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` e `DB_PORT` (padrão 5432), com SSL obrigatório.
-
-Após configurar o banco e o ambiente local, os comandos básicos são:
+Use um banco SQLite novo de demonstração. Se já utilizou a migration 0002 da versão intermediária do Mateus, faça backup do banco antigo antes de trocar de branch; não aplique esta versão sobre ele. Nesta integração foi mantido o modelo e a migration 0001 originais para preservar a regra de horários únicos.
 
 ```bash
 python -m venv .venv
 ```
 
-No Windows, use `.venv\Scripts\python.exe` no lugar de `python` nos comandos seguintes. No Linux, ative o ambiente com `source .venv/bin/activate`.
+Ative o ambiente virtual (Windows: `.venv\Scripts\Activate.ps1`; Linux: `source .venv/bin/activate`). Copie `.env.example` para `.env` e gere uma chave secreta local:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+Preencha SECRET_KEY no arquivo .env, sem versioná-lo. Depois:
 
 ```bash
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py check
+python manage.py createsuperuser
+python manage.py test
 python manage.py runserver
 ```
 
-Endereço local: http://127.0.0.1:8000/
+Endereço local: http://127.0.0.1:8000/ — entre com a conta de demonstração criada. Para produção, definir DEBUG=False, hosts e origens confiáveis, HTTPS, chave nova, armazenamento persistente (SQLITE_PATH se necessário) e servir os arquivos estáticos coletados.
 
-A execução da API e do relatório foi verificada na branch `feat/api-rest`, com uma configuração local SQLite separada. A execução com o PostgreSQL compartilhado ainda não foi confirmada. As instruções definitivas serão verificadas após a integração.
-
-Não versionar credenciais, tokens, arquivos .env ou dados reais de pacientes. A configuração da chave secreta por variável de ambiente ainda precisa ser concluída.
+Não versionar credenciais, tokens, arquivos .env ou bancos de dados. Os comandos desta versão precisam ser validados em ambiente com Django instalado.
 
 ## API e testes
 
-- [Contrato atualizado da API (feat/api-rest)](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/docs/api/contrato-api.md)
+- [Contrato da API](docs/api/contrato-api.md)
 - Endpoints: `/api/pacientes/` e `/api/agendamentos/`, com autenticação por token.
 - Relatório: `/relatorio/`, com autenticação por sessão.
 
 Na branch da PR #10, foram aprovados 6 testes da API e 4 do relatório em SQLite local. As consultas HTTP autenticadas retornaram 200; sem token, 401. O relatório foi visualizado com dados fictícios.
 
 ```bash
-python manage.py test clinica.test_api clinica.test_relatorio
+python manage.py test
 ```
 
-O comando acima requer a branch com a implementação e um ambiente configurado. Os testes de integração e as análises de segurança ainda precisam ser concluídos.
+Foram adicionados testes de login e CRUD das telas; a execução dos testes integrados e as análises de segurança ainda precisam ser concluídas.
 
 **Aplicação publicada:** URL ainda não confirmada.
 
 ## Documentação
+
+- [Central da apresentação](docs/apresentacao/README.md)
 
 - [Documento de visão](docs/visao/visao.md)
 - [Casos de uso](docs/modelagem/casos-de-uso/especificacoes-casos-de-uso.md) · [Diagrama](docs/modelagem/casos-de-uso/diagrama-casos-de-uso.pdf)

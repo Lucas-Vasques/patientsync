@@ -14,28 +14,28 @@ Slides 1 a 5.
 | Modelo de dados | [Diagrama](../modelagem/banco-de-dados/modelo-dados.png) · [models.py](../../clinica/models.py) |
 | Identidade visual | [Identidade](../prototipos/foundation-board.png) |
 | Telas | [Pacientes (protótipo)](../prototipos/pacientes.png) · [Agenda (protótipo)](../prototipos/agenda.png) |
-| CRUD, busca e login | Demonstrar na versão integrada; ainda pendente de publicação no GitHub |
+| CRUD, busca e login | [Login](http://127.0.0.1:8000/login/) · [Pacientes](http://127.0.0.1:8000/) · [Agenda](http://127.0.0.1:8000/agenda/) — validar localmente |
 
 Falar sobre o problema, Django/MVT, relacionamento entre pacientes e agendamentos, ORM e funcionamento do cadastro. Na demonstração, utilizar apenas dados fictícios.
 
 ## Parte 2 — Lucas: API REST e relatório
 
-Slides 6 e 7. Implementação disponível em [feat/api-rest — PR #10](https://github.com/Lucas-Vasques/patientsync/pull/10), ainda não integrada à main.
+Slides 6 e 7. Implementação integrada nesta branch; testes integrados pendentes.
 
 | Mostrar | Acesso |
 |---|---|
-| Contrato da API | [Documentação atualizada](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/docs/api/contrato-api.md) |
-| Rotas | [api_urls.py](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/clinica/api_urls.py) |
-| CRUD e autenticação | [api.py](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/clinica/api.py) |
-| Validação e representação JSON | [serializers.py](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/clinica/serializers.py) |
-| Relatório | [relatorio.py](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/clinica/relatorio.py) · [relatorio.html](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/clinica/templates/clinica/relatorio.html) |
-| Testes | [API](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/clinica/test_api.py) · [Relatório](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/clinica/test_relatorio.py) |
+| Contrato da API | [Documentação atualizada](../api/contrato-api.md) |
+| Rotas | [api_urls.py](../../clinica/api_urls.py) |
+| CRUD e autenticação | [api.py](../../clinica/api.py) |
+| Validação e representação JSON | [serializers.py](../../clinica/serializers.py) |
+| Relatório | [relatorio.py](../../clinica/relatorio.py) · [relatorio.html](../../clinica/templates/clinica/relatorio.html) |
+| Testes | [API](../../clinica/test_api.py) · [Relatório](../../clinica/test_relatorio.py) |
 
 ### Demonstração local
 
 Com o servidor iniciado na branch da implementação e o ambiente configurado:
 
-- [Relatório](http://127.0.0.1:8000/relatorio/) — requer login. Enquanto o login definitivo não estiver integrado, utilizar o [login administrativo](http://127.0.0.1:8000/admin/login/?next=/relatorio/) com a conta local de demonstração.
+- [Relatório](http://127.0.0.1:8000/relatorio/) — requer login. Utilizar o [login](http://127.0.0.1:8000/login/) com a conta local de demonstração.
 - API: executar no PowerShell. O token válido da conta de demonstração deve estar disponível na variável de ambiente PATIENTSYNC_TOKEN, sem expor o valor na apresentação.
 
 ```powershell
@@ -47,7 +47,7 @@ curl.exe -i -H "Authorization: Token $env:PATIENTSYNC_TOKEN" "http://127.0.0.1:8
 Mostrar HTTP 401 sem token, HTTP 200 com token e a resposta JSON. No relatório, mostrar os totais, aplicar um filtro e usar a impressão do navegador.
 
 ```powershell
-python manage.py test clinica.test_api clinica.test_relatorio -v 2
+python manage.py test -v 2
 ```
 
 Resultado já obtido em ambiente local SQLite: 10 testes aprovados (6 da API e 4 do relatório). Reexecutar após integração.
@@ -66,4 +66,4 @@ Demonstrar a integração efetivamente implementada, a aplicação publicada e o
 
 ## Antes da apresentação
 
-Confirmar o banco definitivo, integrar a PR #10 e o trabalho dos colegas, atualizar os slides e os links para a versão final, testar a demonstração e verificar as evidências. Os endereços locais acima só funcionam com o servidor em execução no computador utilizado para a apresentação.
+Confirmar o banco definitivo, validar esta integração e integrar o trabalho do Nicolas, atualizar os slides e os links para a versão final, testar a demonstração e verificar as evidências. Os endereços locais acima só funcionam com o servidor em execução no computador utilizado para a apresentação.

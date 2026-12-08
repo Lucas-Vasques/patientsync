@@ -1,17 +1,38 @@
 
-
-# Contrato Inicial da API REST — PatientSync
+# Contrato da API REST — PatientSync
 
 ## Recursos
 
-A API REST do PatientSync disponibilizará os seguintes recursos:
+A API REST do PatientSync disponibiliza os seguintes recursos:
 
 - Pacientes
 - Agendamentos
 
+## URL-base
+
+Ambiente de desenvolvimento local:
+
+```text
+http://127.0.0.1:8000
+```
+
 ## Autenticação
 
-A API será protegida e exigirá autenticação por token.
+A API é protegida e exige autenticação por token.
+
+O token deve ser enviado no cabeçalho da requisição:
+
+```http
+Authorization: Token <token>
+```
+
+Para gerar um token para um usuário cadastrado:
+
+```bash
+python manage.py drf_create_token nome_do_usuario
+```
+
+Requisições com credenciais ausentes ou inválidas retornam o código HTTP `401`.
 
 ---
 
@@ -39,6 +60,8 @@ GET /api/pacientes/?nome=João
 
 ```http
 POST /api/pacientes/
+Content-Type: application/json
+Authorization: Token <token>
 ```
 
 ```json
@@ -49,6 +72,8 @@ POST /api/pacientes/
 ```
 
 ### Exemplo de resposta
+
+HTTP `201 Created`
 
 ```json
 {
@@ -83,37 +108,93 @@ GET /api/agendamentos/?paciente_id=1
 Filtrar agendamentos por data:
 
 ```text
-GET /api/agendamentos/?data=2026-11-16
+GET /api/agendamentos/?data=2026-12-09
 ```
+
+Filtrar agendamentos por status:
+
+```text
+GET /api/agendamentos/?status=cancelado
+```
+
+Os filtros podem ser combinados:
+
+```text
+GET /api/agendamentos/?data=2026-12-09&status=agendado
+```
+
+### Formatos dos dados
+
+- Data: `AAAA-MM-DD`.
+- Horário: `HH:MM` ou `HH:MM:SS` na requisição.
+- Horário retornado: `HH:MM:SS`.
+- Status permitidos: `agendado` e `cancelado`.
+- Na criação (POST), o status padrão é `agendado`; enviar `cancelado` retorna HTTP 400. Alterações de status são feitas após a criação.
 
 ### Exemplo de requisição
 
 ```http
 POST /api/agendamentos/
+Content-Type: application/json
+Authorization: Token <token>
 ```
 
 ```json
 {
   "paciente_id": 1,
-  "data": "2026-11-16",
+  "data": "2026-12-09",
   "horario": "16:00",
-  "motivo": "Entrega da devolutiva",
+  "motivo": "Consulta demonstrativa",
   "status": "agendado"
 }
 ```
 
 ### Exemplo de resposta
 
+HTTP `201 Created`
+
 ```json
 {
   "id": 1,
   "paciente_id": 1,
-  "data": "2026-11-16",
-  "horario": "16:00",
-  "motivo": "Entrega da devolutiva",
+  "data": "2026-12-09",
+  "horario": "16:00:00",
+  "motivo": "Consulta demonstrativa",
   "status": "agendado"
 }
 ```
+
+### Cancelamento de agendamento
+
+```http
+PATCH /api/agendamentos/1/
+Content-Type: application/json
+Authorization: Token <token>
+```
+
+```json
+{
+  "status": "cancelado"
+}
+```
+
+O cancelamento preserva o registro e permite reutilizar o horário anteriormente ocupado.
+
+---
+
+## Validações
+
+A API realiza as seguintes validações:
+
+- Validação dos campos obrigatórios.
+- Verificação da existência do paciente associado.
+- Validação dos formatos de data e horário.
+- Validação dos valores de status.
+- Bloqueio de agendamentos ativos duplicados na mesma data e horário.
+- Proteção contra exclusão de pacientes com agendamentos vinculados.
+- Validação dos parâmetros de consulta.
+
+Dados inválidos retornam HTTP `400 Bad Request`.
 
 ---
 
@@ -124,7 +205,41 @@ POST /api/agendamentos/
 | Consulta bem-sucedida | `200` |
 | Criação bem-sucedida | `201` |
 | Alteração bem-sucedida | `200` |
-| Remoção bem-sucedida | `200` |
-| Dados inválidos | `400` |
+| Remoção bem-sucedida, sem conteúdo | `204` |
+| Dados ou parâmetros inválidos | `400` |
+| Credenciais ausentes ou inválidas | `401` |
 | Registro não encontrado | `404` |
+
+---
+
+## Testes da API
+
+Os testes automatizados estão disponíveis em:
+
+```text
+clinica/test_api.py
 ```
+
+Para executar os testes:
+
+```bash
+python manage.py test clinica.test_api -v 2
+```
+
+Os testes abrangem:
+
+- Requisições sem autenticação.
+- CRUD de pacientes.
+- Validação de dados.
+- Conflitos de horário e reutilização após cancelamento.
+- Filtros e exclusão de agendamentos.
+- Proteção de pacientes com agendamentos vinculados.
+
+## Resultado da validação local
+
+- Testes automatizados da API na versão anterior: 6 de 6 aprovados. A nova regra de status inicial possui teste adicional, com revalidação pendente.
+- Consulta de pacientes autenticada: HTTP 200.
+- Consulta de agendamentos autenticada: HTTP 200.
+- Requisição sem autenticação: HTTP 401.
+
+A validação foi realizada em ambiente local com SQLite e dados fictícios.

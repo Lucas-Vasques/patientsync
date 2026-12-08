@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import IntegrityError, transaction
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -65,8 +66,13 @@ def salvar_agendamento(request, pk=None):
     form = AgendamentoForm(dados, instance=agendamento)
 
     if request.method == "POST" and form.is_valid():
-        form.save()
-        return redirect("agenda")
+        try:
+            with transaction.atomic():
+                form.save()
+        except IntegrityError:
+            form.add_error("horario", "Não foi possível salvar. Verifique a disponibilidade.")
+        else:
+            return redirect("agenda")
 
     return render(request, "clinica/formulario.html", {
         "form": form,
