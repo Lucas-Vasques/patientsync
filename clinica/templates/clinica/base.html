@@ -4,17 +4,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block titulo %}Sistema de Agendamentos{% endblock %}</title>
+    <title>{% block titulo %}PatientSync{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'clinica/style.css' %}">
 </head>
 <body>
     <header class="cabecalho">
         <div class="container barra">
-            <strong>Sistema de Agendamentos</strong>
+            <strong>PatientSync</strong>
             {% if user.is_authenticated %}
                 <nav aria-label="Menu principal">
                     <a href="{% url 'pacientes' %}">Pacientes</a>
                     <a href="{% url 'agenda' %}">Agenda</a>
+                    <a href="{% url 'relatorio' %}">Relatório</a>
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
                         <button type="submit">Sair</button>

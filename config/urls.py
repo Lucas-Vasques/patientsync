@@ -1,12 +1,14 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.urls import path
-from django.views.generic import RedirectView
+from django.urls import include, path
 
 from clinica import views
+from clinica.relatorio import relatorio
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/", include("clinica.api_urls")),
+    path("relatorio/", relatorio, name="relatorio"),
     path("login/", auth_views.LoginView.as_view(template_name="clinica/login.html"), name="login"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("", views.pacientes, name="pacientes"),

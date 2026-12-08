@@ -30,6 +30,19 @@ class AgendamentoForm(forms.ModelForm):
         self.fields["data"].input_formats = ["%Y-%m-%d"]
         self.fields["horario"].input_formats = ["%H:%M"]
 
+    def clean(self):
+        dados = super().clean()
+        data, horario = dados.get("data"), dados.get("horario")
+        if dados.get("status") == "agendado" and data and horario:
+            ocupados = Agendamento.objects.filter(
+                data=data, horario=horario, status="agendado"
+            )
+            if self.instance.pk:
+                ocupados = ocupados.exclude(pk=self.instance.pk)
+            if ocupados.exists():
+                self.add_error("horario", "Já existe um agendamento ativo neste horário.")
+        return dados
+
 
 class BuscaForm(forms.Form):
     nome = forms.CharField(required=False, label="Nome do paciente")
