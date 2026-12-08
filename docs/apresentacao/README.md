@@ -4,7 +4,7 @@
 
 ## Comece aqui
 
-1. [Slides — partes 1 e 2](slides.md): conteúdo visual para projetar diretamente no navegador.
+1. [Slides para apresentar (HTML)](slides.html): no GitHub, clique em **Download raw file** e abra o arquivo no navegador. Use as setas do teclado. Funciona offline, sem instalar nada. Também há [versão de leitura direta no GitHub](slides.md).
 2. [Roteiro — falas e demonstração](roteiro.md): sequência exata para os apresentadores.
 3. [Validação local](validacao.md): resultado dos 15 testes e verificações manuais informadas.
 
