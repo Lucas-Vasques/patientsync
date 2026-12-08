@@ -19,11 +19,11 @@ Fase 2 — base funcional integrada e validada localmente em 08/12/2026.
 | API REST de pacientes e agendamentos | Integrada; 7 testes aprovados |
 | Relatório com filtros e impressão | Integrado; 4 testes aprovados |
 | Telas de pacientes, agenda, busca e login | Integrados; 4 testes aprovados e validação manual informada |
-| Integração externa | Em desenvolvimento na branch do Nicolas; Twilio não concluída |
+| Integração externa | Em desenvolvimento; Twilio não concluída |
 | Banco de dados | SQLite nesta versão; armazenamento persistente na hospedagem a confirmar |
 | Hospedagem HTTPS e análises SAST/DAST | Pendentes de comprovação |
 
-A main reúne o CRUD e login do Mateus com a API e o relatório do Lucas ([PR #11](https://github.com/Lucas-Vasques/patientsync/pull/11)). Integração externa, publicação e análises de segurança ainda pendentes de integração e validação.
+A versão integrada está disponível na branch `main`. Integração externa, hospedagem e análises de segurança permanecem pendentes.
 
 ## Tecnologias
 
@@ -37,7 +37,7 @@ As dependências estão em [requirements.txt](requirements.txt). O plano de inte
 
 ## Execução local
 
-Use um banco SQLite novo de demonstração. Se já utilizou a migration 0002 da versão intermediária do Mateus, faça backup do banco antigo antes de trocar de branch; não aplique esta versão sobre ele. Nesta integração foi mantido o modelo e a migration 0001 originais para preservar a regra de horários únicos.
+Use um banco SQLite novo de demonstração. Se já utilizou a migration 0002 da versão intermediária, faça backup do banco antigo antes de trocar de branch; não aplique esta versão sobre ele. Nesta integração foi mantido o modelo e a migration 0001 originais para preservar a regra de horários únicos.
 
 ```bash
 python -m venv .venv
@@ -70,7 +70,7 @@ Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configur
 - Endpoints: `/api/pacientes/` e `/api/agendamentos/`, com autenticação por token.
 - Relatório: `/relatorio/`, com autenticação por sessão.
 
-Na versão integrada (commit `72df657`), Lucas executou 15 testes com sucesso: 7 da API, 4 do relatório e 4 das telas. A interface foi verificada manualmente com dados fictícios. [Registro da validação](docs/apresentacao/validacao.md).
+Na versão integrada (commit `72df657`), foram executados 15 testes com sucesso: 7 da API, 4 do relatório e 4 das telas. A interface foi verificada manualmente com dados fictícios. [Registro da validação](docs/apresentacao/validacao.md).
 
 ```bash
 python manage.py test
@@ -94,17 +94,15 @@ Os documentos e arquivos editáveis da primeira fase permanecem em `docs/`. As a
 
 ## Integrantes
 
-| Integrante | Responsabilidade atual |
-|---|---|
-| Lucas Diógenes Landim Vasques | API REST e relatório |
-| Mateus | Base Django, banco, CRUD e telas |
-| Nicolas Veiga de Vasconcelos | Integração externa, testes, segurança e hospedagem |
+- Lucas Diógenes Landim Vasques
+- Mateus
+- Nicolas Veiga de Vasconcelos
 
-As responsabilidades de Mateus e Nicolas correspondem à divisão de trabalho proposta pelo grupo; as issues ainda precisam ser atribuídas formalmente.
+[Histórico de contribuições](https://github.com/Lucas-Vasques/patientsync/commits/main/)
 
 ## Uso de inteligência artificial
 
-Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. O uso deve ser informado ao professor de forma fiel. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
+Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
 
 ## Licença
 

@@ -1,6 +1,6 @@
-# Roteiro — Mateus e Lucas
+# Roteiro da demonstração
 
-## Parte 1 — Mateus
+## Projeto, arquitetura e funcionalidades
 
 | Fala | Mostrar |
 |---|---|
@@ -9,7 +9,7 @@
 | Temos duas entidades: Paciente e Agendamento. Um paciente pode ter várias consultas, e cada consulta pertence a um paciente. A chave estrangeira cria esse vínculo. O ORM manipula os registros. | Slide 3; [models.py](../../clinica/models.py) |
 | O profissional pode entrar no sistema, cadastrar pacientes, agendar consultas, pesquisar registros e alterar ou excluir dados. Consultas novas começam como agendadas. O sistema impede horários ativos duplicados e a exclusão de pacientes com agendamentos vinculados. | Slide 4; aplicação em funcionamento. Usar paciente fictício, criar consulta, buscar e cancelar pela edição. |
 
-## Parte 2 — Lucas
+## API REST e relatório
 
 | Fala | Mostrar |
 |---|---|
@@ -18,7 +18,7 @@
 | O relatório permite filtrar por período e status, calcular o total de consultas, agendados e cancelados, e imprimir ou salvar o resultado em PDF pelo navegador. | Slide 6; relatório em funcionamento; aplicar filtro e abrir impressão. |
 | Verificamos a versão integrada por meio de 15 testes automatizados: sete da API, quatro do relatório e quatro das telas. Todos foram aprovados no ambiente local SQLite. | [Resultado](validacao.md) |
 
-A partir daqui, passar a palavra ao Nicolas quando sua parte estiver pronta. Não apresentar como concluído o que ainda não foi validado.
+Integração externa, publicação e segurança: demonstrar após conclusão e validação.
 
 ## Demonstração da API
 

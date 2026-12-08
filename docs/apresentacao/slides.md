@@ -1,7 +1,7 @@
 # PatientSync
 **CEUB · Desenvolvimento Web · Prof. Felippe Pires Ferreira**
 
-## 1 — Problema e proposta (Mateus)
+## 1 — Problema e proposta
 
 Organizar pacientes e agendamentos em uma clínica.
 
@@ -9,7 +9,7 @@ Organizar pacientes e agendamentos em uma clínica.
 - Público-alvo: profissionais de clínica e assistentes.
 - Versão atual: cadastro, agenda, cancelamento manual, busca, API e relatório.
 
-## 2 — Arquitetura (Mateus)
+## 2 — Arquitetura
 
 **Navegador → URLs → Views → Models/ORM → SQLite**
 
@@ -20,7 +20,7 @@ Organizar pacientes e agendamentos em uma clínica.
 
 [Diagrama original](../arquitetura/diagrama-arquitetura.pdf) — a versão atual usa SQLite; o diagrama da fase 1 registra o planejamento inicial.
 
-## 3 — Modelo de dados (Mateus)
+## 3 — Modelo de dados
 
 | Paciente | Agendamento |
 |---|---|
@@ -32,7 +32,7 @@ Organizar pacientes e agendamentos em uma clínica.
 
 Horários ativos únicos; cancelamento libera horário; paciente com agendamentos vinculados não pode ser excluído.
 
-## 4 — Demonstração da interface (Mateus)
+## 4 — Demonstração da interface
 
 Login → cadastrar paciente → criar consulta → pesquisar → editar/cancelar.
 
@@ -40,7 +40,7 @@ Login → cadastrar paciente → criar consulta → pesquisar → editar/cancela
 - Status inicial automático: Agendado.
 - Exclusão protegida quando há agendamentos vinculados.
 
-## 5 — API REST (Lucas)
+## 5 — API REST
 
 **Cliente HTTP → Router → ViewSet → Serializer/ORM → JSON**
 
@@ -53,7 +53,7 @@ GET, POST, PUT, PATCH e DELETE. Token obrigatório. HTTP 401 sem token; 200 em c
 
 [Contrato da API](../api/contrato-api.md)
 
-## 6 — Relatório e testes (Lucas)
+## 6 — Relatório e testes
 
 Filtros por período e status. Indicadores: total, agendados e cancelados. Impressão ou salvamento em PDF pelo navegador.
 
@@ -63,4 +63,4 @@ Filtros por período e status. Indicadores: total, agendados e cancelados. Impre
 
 ---
 
-*Fim da parte 2. A parte do Nicolas será adicionada após integração e validação.*
+*Integração externa, hospedagem e segurança: pendentes de validação.*
