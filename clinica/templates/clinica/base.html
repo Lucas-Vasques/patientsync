@@ -27,7 +27,7 @@
 
     <main class="container">
         {% for message in messages %}
-            <p class="aviso" role="alert">{{ message }}</p>
+            <p class="aviso {{ message.tags }}" role="alert">{{ message }}</p>
         {% endfor %}
         {% block conteudo %}{% endblock %}
     </main>

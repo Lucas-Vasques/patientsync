@@ -1,9 +1,11 @@
 .env
+.venv/
 venv/
 __pycache__/
 *.pyc
 db.sqlite3
-.venv/
+testar_twilio.py
+listar_templates.py
 staticfiles/
 *.sqlite3
 *.sqlite3-journal

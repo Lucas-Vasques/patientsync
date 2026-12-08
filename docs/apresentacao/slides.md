@@ -57,10 +57,23 @@ GET, POST, PUT, PATCH e DELETE. Token obrigatório. HTTP 401 sem token; 200 em c
 
 Filtros por período e status. Indicadores: total, agendados e cancelados. Impressão ou salvamento em PDF pelo navegador.
 
-**15 testes aprovados localmente:** 7 API · 4 relatório · 4 telas.
+**15 testes aprovados na versão anterior:** 7 API · 4 relatório · 4 telas.
 
 [Registro da validação](validacao.md)
 
 ---
 
-*Integração externa, hospedagem e segurança: pendentes de validação.*
+## 7 — Integração externa
+
+**BrasilAPI — feriados nacionais.** A agenda consulta o ano, recebe datas e nomes e apresenta um aviso ao profissional. Timeout de 5 segundos, cache por ano e tratamento de falhas. O cadastro não é bloqueado por indisponibilidade.
+
+[Integração externa](../integracao/brasilapi.md) — execução final pendente.
+
+## 8 — Segurança e publicação
+
+- Bandit inicial: 1 achado baixo (chave no código); configuração atual por variável de ambiente.
+- pip-audit inicial: nenhuma vulnerabilidade conhecida encontrada naquela execução.
+- Revalidação SAST, DAST e URL pública: pendentes.
+
+[Evidências](../seguranca/README.md)
+

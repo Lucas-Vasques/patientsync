@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -7,6 +9,9 @@ from .models import Agendamento, Paciente
 
 class TelasTests(TestCase):
     def setUp(self):
+        consulta = patch("clinica.views.nome_do_feriado", return_value=None)
+        consulta.start()
+        self.addCleanup(consulta.stop)
         self.usuario = get_user_model().objects.create_user(
             username="teste-web", password="senha-ficticia-teste"
         )

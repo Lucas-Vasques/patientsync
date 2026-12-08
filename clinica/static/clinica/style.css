@@ -90,3 +90,5 @@ td a + a, form button + a { margin-left: .65rem; }
     .tabela { overflow: visible; }
     tr { break-inside: avoid; }
 }
+
+.aviso.warning { color: #684500; background: #fff4d8; border: 1px solid #e0c681; border-radius: .4rem; padding: .7rem 1rem; }
