@@ -9,69 +9,74 @@ O PatientSync é uma aplicação web destinada a profissionais de clínica. O pr
 
 ## Estado do projeto
 
-Fase 2 em desenvolvimento — 07/12/2026.
+Fase 2 — base funcional integrada e validada localmente em 08/12/2026.
+
+**[Abrir central da apresentação](docs/apresentacao/README.md)**
 
 | Funcionalidade | Situação |
 |---|---|
-| Base Django, models e migrations | Na main |
-| API REST de pacientes e agendamentos | Implementada e testada localmente; PR #10 |
-| Relatório com filtros e impressão | Implementado e testado localmente; PR #10 |
-| Telas de pacientes, agenda, busca e login | Pendentes de publicação |
-| Integração WhatsApp (Twilio) | Planejada |
-| Sincronização Apple Calendar (CalDAV) | Planejada |
-| Configuração definitiva do banco e segurança | Pendente |
+| Base Django, models e migrations | Integrados e validados |
+| API REST de pacientes e agendamentos | Integrada; 7 testes aprovados |
+| Relatório com filtros e impressão | Integrado; 4 testes aprovados |
+| Telas de pacientes, agenda, busca e login | Integrados; 4 testes aprovados e validação manual informada |
+| Integração externa | Em desenvolvimento; Twilio não concluída |
+| Banco de dados | SQLite nesta versão; armazenamento persistente na hospedagem a confirmar |
 | Hospedagem HTTPS e análises SAST/DAST | Pendentes de comprovação |
 
-A [PR #10](https://github.com/Lucas-Vasques/patientsync/pull/10) contém a implementação da API e do relatório. Ainda não foi integrada à main.
+A versão integrada está disponível na branch `main`. Integração externa, hospedagem e análises de segurança permanecem pendentes.
 
 ## Tecnologias
 
 - Python e Django
-- Django REST Framework (branch feat/api-rest)
-- Banco relacional: PostgreSQL configurado no repositório; SQLite utilizado nos testes locais
+- Django REST Framework
+- Banco relacional: SQLite
 - HTML e CSS com Django Templates
 - Git e GitHub
 
-As dependências estão em [requirements.txt](requirements.txt). Twilio e CalDAV fazem parte do planejamento de integração externa.
+As dependências estão em [requirements.txt](requirements.txt). O plano de integração externa original permanece arquivado na documentação da fase 1.
 
 ## Execução local
 
-A configuração compartilhada do banco ainda não está finalizada. O PostgreSQL atualmente configurado utiliza as variáveis `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` e `DB_PORT` (padrão 5432), com SSL obrigatório.
-
-Após configurar o banco e o ambiente local, os comandos básicos são:
+Use um banco SQLite novo de demonstração. Se já utilizou a migration 0002 da versão intermediária, faça backup do banco antigo antes de trocar de branch; não aplique esta versão sobre ele. Nesta integração foi mantido o modelo e a migration 0001 originais para preservar a regra de horários únicos.
 
 ```bash
 python -m venv .venv
 ```
 
-No Windows, use `.venv\Scripts\python.exe` no lugar de `python` nos comandos seguintes. No Linux, ative o ambiente com `source .venv/bin/activate`.
+Ative o ambiente virtual (Windows: `.venv\Scripts\Activate.ps1`; Linux: `source .venv/bin/activate`). Copie `.env.example` para `.env` e gere uma chave secreta local:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+Preencha SECRET_KEY no arquivo .env, sem versioná-lo. Depois:
 
 ```bash
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py check
+python manage.py createsuperuser
+python manage.py test
 python manage.py runserver
 ```
 
-Endereço local: http://127.0.0.1:8000/
+Endereço local: http://127.0.0.1:8000/ — entre com a conta de demonstração criada. Para produção, definir DEBUG=False, hosts e origens confiáveis, HTTPS, chave nova, armazenamento persistente (SQLITE_PATH se necessário) e servir os arquivos estáticos coletados.
 
-A execução da API e do relatório foi verificada na branch `feat/api-rest`, com uma configuração local SQLite separada. A execução com o PostgreSQL compartilhado ainda não foi confirmada. As instruções definitivas serão verificadas após a integração.
-
-Não versionar credenciais, tokens, arquivos .env ou dados reais de pacientes. A configuração da chave secreta por variável de ambiente ainda precisa ser concluída.
+Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configuração, as migrations e os testes foram validados localmente em SQLite.
 
 ## API e testes
 
-- [Contrato atualizado da API (feat/api-rest)](https://github.com/Lucas-Vasques/patientsync/blob/feat/api-rest/docs/api/contrato-api.md)
+- [Contrato da API](docs/api/contrato-api.md)
 - Endpoints: `/api/pacientes/` e `/api/agendamentos/`, com autenticação por token.
 - Relatório: `/relatorio/`, com autenticação por sessão.
 
-Na branch da PR #10, foram aprovados 6 testes da API e 4 do relatório em SQLite local. As consultas HTTP autenticadas retornaram 200; sem token, 401. O relatório foi visualizado com dados fictícios.
+Na versão integrada (commit `72df657`), foram executados 15 testes com sucesso: 7 da API, 4 do relatório e 4 das telas. A interface foi verificada manualmente com dados fictícios. [Registro da validação](docs/apresentacao/validacao.md).
 
 ```bash
-python manage.py test clinica.test_api clinica.test_relatorio
+python manage.py test
 ```
 
-O comando acima requer a branch com a implementação e um ambiente configurado. Os testes de integração e as análises de segurança ainda precisam ser concluídos.
+A validação de segurança e a reexecução dos testes após a integração externa continuam pendentes.
 
 **Aplicação publicada:** URL ainda não confirmada.
 
@@ -89,17 +94,15 @@ Os documentos e arquivos editáveis da primeira fase permanecem em `docs/`. As a
 
 ## Integrantes
 
-| Integrante | Responsabilidade atual |
-|---|---|
-| Lucas Diógenes Landim Vasques | API REST e relatório |
-| Mateus | Base Django, banco, CRUD e telas |
-| Nicolas Veiga de Vasconcelos | Integração externa, testes, segurança e hospedagem |
+- Lucas Diógenes Landim Vasques
+- Mateus
+- Nicolas Veiga de Vasconcelos
 
-As responsabilidades de Mateus e Nicolas correspondem à divisão de trabalho proposta pelo grupo; as issues ainda precisam ser atribuídas formalmente.
+[Histórico de contribuições](https://github.com/Lucas-Vasques/patientsync/commits/main/)
 
 ## Uso de inteligência artificial
 
-Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes e apoio à documentação, incluindo elaboração de texto do contrato da API. O uso deve ser informado ao professor de forma fiel. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
+Foi utilizado ChatGPT para consulta, revisão, organização do repositório, geração de scripts, código da API, relatório, testes, apoio à integração e organização dos materiais de apresentação, além de apoio à documentação, incluindo elaboração de texto do contrato da API. A especificação acadêmica está sujeita às restrições de autoria definidas na atividade.
 
 ## Licença
 

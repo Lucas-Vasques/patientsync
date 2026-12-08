@@ -1,0 +1,92 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #40372c;
+    background: #f5f1e8;
+    line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #594334; }
+
+.container {
+    width: min(72rem, 100% - 2rem);
+    margin-inline: auto;
+}
+
+.cabecalho {
+    background: #555e39;
+    color: white;
+    padding-block: 1rem;
+}
+
+.cabecalho a { color: white; }
+main { padding-block: 1.5rem; }
+
+.barra, nav, .filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.barra { justify-content: space-between; }
+.filtros { align-items: end; margin-bottom: 1rem; }
+.filtros p { margin: 0; }
+
+.painel {
+    background: white;
+    border: 1px solid #e0d8c8;
+    border-radius: .75rem;
+    padding: 1.25rem;
+}
+
+.formulario { max-width: 36rem; margin-inline: auto; }
+.formulario h1 { margin-top: 0; }
+
+label { display: block; font-weight: 600; }
+input, select, textarea, button { font: inherit; }
+
+input:not([type="hidden"]), select, textarea {
+    display: block;
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #a99c8b;
+    border-radius: .3rem;
+}
+
+button, .botao {
+    display: inline-block;
+    padding: .5rem .85rem;
+    border: 1px solid transparent;
+    border-radius: .35rem;
+    background: #594334;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.perigo { background: #a12331; }
+.aviso, .errorlist { color: #8b1c28; }
+.tabela { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td {
+    padding: .65rem;
+    text-align: left;
+    border-bottom: 1px solid #e0d8c8;
+}
+
+td a + a, form button + a { margin-left: .65rem; }
+
+.totais { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .75rem; margin: 1rem 0; }
+.totais div { background: white; border: 1px solid #e0d8c8; border-radius: .75rem; padding: 1rem; }
+.totais strong { display: block; font-size: 1.8rem; color: #555e39; }
+@media print {
+    body { background: white; color: black; }
+    .cabecalho nav, .no-print { display: none !important; }
+    .cabecalho { background: white; color: black; padding: 0; }
+    .container { width: 100%; }
+    .tabela { overflow: visible; }
+    tr { break-inside: avoid; }
+}
