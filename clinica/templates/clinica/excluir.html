@@ -1,0 +1,13 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Confirmar exclusão{% endblock %}
+{% block conteudo %}
+<section class="painel formulario">
+    <h1>Confirmar exclusão</h1>
+    <p>Deseja excluir <strong>{{ descricao }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="perigo">Confirmar exclusão</button>
+        <a href="{% url voltar %}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}
