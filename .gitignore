@@ -1,5 +1,8 @@
 .env
+.venv/
 venv/
 __pycache__/
 *.pyc
 db.sqlite3
+testar_twilio.py
+listar_templates.py
