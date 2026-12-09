@@ -67,14 +67,14 @@ Filtros por período e status. Indicadores: total, agendados e cancelados. Impre
 
 **BrasilAPI — feriados nacionais.** A agenda consulta o ano, recebe datas e nomes e apresenta um aviso ao profissional. Timeout de 5 segundos, cache por ano e tratamento de falhas. O cadastro não é bloqueado por indisponibilidade.
 
-[Integração externa](../integracao/brasilapi.md) — consulta e cadastro em feriado validados localmente.
+[Integração externa](../integracao/brasilapi.md) — consulta e cadastro em feriado validados localmente; alerta de Natal verificado na hospedagem.
 
 ## 8 — Publicação
 
 - [PythonAnywhere — endereço informado](https://nicolas1.pythonanywhere.com).
 - HTTPS, DEBUG desativado e SQLite em armazenamento persistente, conforme informado pelo responsável.
 - Variáveis de ambiente para segredos e configurações.
-- Conta comum e dados fictícios carregados, conforme informado; navegação autenticada registrada no ZAP.
+- Login, listagens, BrasilAPI, relatório, impressão e consulta de pacientes pela API verificados na hospedagem.
 
 ## 9 — Segurança
 

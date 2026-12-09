@@ -10,9 +10,9 @@ A API REST do PatientSync disponibiliza os seguintes recursos:
 
 ## URL-base
 
-Ambiente publicado: https://nicolas1.pythonanywhere.com (endereço informado pelo grupo; validação independente dos endpoints em produção pendente).
+Ambiente publicado: https://nicolas1.pythonanywhere.com (consulta de pacientes validada pelo grupo em 09/12/2026: HTTP 401 sem token e HTTP 200 com token).
 
-Versão: API atual sem prefixo de versionamento. Listagens sem paginação; acesso restrito a usuários autenticados e dados fictícios no ambiente de avaliação. Não há limite de requisições próprio implementado.
+Versão: API atual sem prefixo de versionamento. Listagens sem paginação; acesso restrito a usuários autenticados; utilizar exclusivamente dados fictícios no ambiente de avaliação. Não há limite de requisições próprio implementado.
 
 Ambiente de desenvolvimento local:
 

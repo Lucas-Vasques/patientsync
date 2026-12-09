@@ -1,4 +1,4 @@
-# Validação local — 08/12/2026
+# Validação — 08 e 09/12/2026
 
 Código validado: [commit 4f2e0cf](https://github.com/Lucas-Vasques/patientsync/commit/4f2e0cff23ab1ea26d5dc2164e3ff6c05ded00d0), integrado pelo [PR #12](https://github.com/Lucas-Vasques/patientsync/pull/12).
 
@@ -38,4 +38,20 @@ A versão anterior também foi verificada quanto a login, pacientes, agenda, rel
 
 Reprodução: `python manage.py test -v 2`, após configurar o ambiente conforme o README.
 
-Registro de execução local e verificação manual, não log de CI. Evidências de segurança posteriores: [relatórios](../seguranca/README.md). A versão implantada ainda não foi identificada por commit nem verificada de forma independente.
+Registro de execução local e verificação manual, não log de CI. Evidências de segurança posteriores: [relatórios](../seguranca/README.md).
+
+## Verificação da hospedagem — 09/12/2026
+
+Alvo: https://nicolas1.pythonanywhere.com. Verificações manuais realizadas pelo grupo, com capturas de tela e saída do PowerShell fornecidas durante a revisão.
+
+| Operação | Resultado observado |
+|---|---|
+| Login e listagens | Acesso autenticado e registros exibidos |
+| Agenda | Oito agendamentos listados |
+| Filtro de 25/12/2026 | Aviso de Natal e consulta correspondente |
+| Relatório sem filtros | 8 totais, 6 agendados, 2 cancelados |
+| Impressão | Pré-visualização de uma página |
+| GET /api/pacientes/ sem token | HTTP 401, JSON |
+| GET /api/pacientes/ com token | HTTP 200, lista JSON |
+
+A consulta autenticada foi realizada por HTTPS. Não são reproduzidos os nomes, contatos ou credenciais retornados. Confirmar que todos os registros adicionais são fictícios e trocar credenciais compartilhadas antes de disponibilizar a conta de avaliação. A identificação exata do commit implantado ainda não foi registrada. Não houve reexecução dos testes automatizados no servidor nem revalidação DAST após correções.

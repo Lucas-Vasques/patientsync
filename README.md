@@ -9,7 +9,7 @@ O PatientSync é uma aplicação web destinada a profissionais de clínica. A ve
 
 ## Estado do projeto
 
-Fase 2 — funcionalidades validadas localmente em 08/12/2026; evidências de segurança incorporadas em 09/12/2026.
+Fase 2 — validação local em 08/12/2026; evidências de segurança e validação funcional da hospedagem em 09/12/2026.
 
 **[Abrir central da apresentação](docs/apresentacao/README.md)**
 
@@ -19,10 +19,10 @@ Fase 2 — funcionalidades validadas localmente em 08/12/2026; evidências de se
 | API REST de pacientes e agendamentos | Integrada; 7 testes aprovados |
 | Relatório com filtros e impressão | Integrado; 4 testes aprovados |
 | Telas de pacientes, agenda, busca e login | Integrados; 4 testes aprovados e validação manual informada |
-| Integração externa | BrasilAPI conectada à agenda; 5 testes e demonstração local aprovados |
+| Integração externa | BrasilAPI conectada à agenda; 5 testes e consulta de feriado verificada localmente e na hospedagem |
 | Banco de dados | SQLite; disco persistente informado na hospedagem |
 | Segurança | Bandit reexecutado (2 baixos em testes); pip-audit sem vulnerabilidades conhecidas; DAST passivo (0 altos, 1 médio, 3 baixos, 3 informativos); riscos remanescentes documentados |
-| Hospedagem HTTPS | Publicação HTTPS e dados fictícios informados; navegação registrada no ZAP |
+| Hospedagem HTTPS | HTTPS, login, listagens, relatório, impressão, BrasilAPI e consulta autenticada da API verificados pelo grupo |
 
 ## Tecnologias
 
@@ -78,7 +78,7 @@ Na versão consolidada (commit `4f2e0cf`), foram aprovados 20 testes: 7 da API R
 python manage.py test
 ```
 
-**Aplicação publicada:** [PatientSync](https://nicolas1.pythonanywhere.com) — hospedagem e dados fictícios informados pelo responsável; relatório ZAP registra navegação autenticada. A verificação independente da API e da BrasilAPI no servidor e a identificação do commit implantado permanecem pendentes.
+**Aplicação publicada:** [PatientSync](https://nicolas1.pythonanywhere.com) — verificações funcionais realizadas pelo grupo em 09/12/2026 ([evidências](docs/apresentacao/validacao.md)). A identificação exata do commit implantado, a confirmação de que todos os registros são fictícios e a rotação de credenciais compartilhadas permanecem pendentes.
 
 [Integração BrasilAPI](docs/integracao/brasilapi.md) · [Evidências de segurança](docs/seguranca/README.md)
 
