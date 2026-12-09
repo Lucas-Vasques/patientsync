@@ -1,0 +1,15 @@
+[
+  {"model": "clinica.paciente", "pk": 101, "fields": {"nome": "Ana Souza", "numero_contato": "61900000101"}},
+  {"model": "clinica.paciente", "pk": 102, "fields": {"nome": "Bruno Lima", "numero_contato": "61900000102"}},
+  {"model": "clinica.paciente", "pk": 103, "fields": {"nome": "Carla Mendes", "numero_contato": "61900000103"}},
+  {"model": "clinica.paciente", "pk": 104, "fields": {"nome": "Diego Rocha", "numero_contato": "61900000104"}},
+  {"model": "clinica.paciente", "pk": 105, "fields": {"nome": "Elisa Prado", "numero_contato": "61900000105"}},
+
+  {"model": "clinica.agendamento", "pk": 101, "fields": {"paciente": 101, "data": "2026-12-10", "horario": "09:15:00", "motivo": "Consulta de rotina", "status": "agendado"}},
+  {"model": "clinica.agendamento", "pk": 102, "fields": {"paciente": 102, "data": "2026-12-10", "horario": "10:45:00", "motivo": "Retorno", "status": "agendado"}},
+  {"model": "clinica.agendamento", "pk": 103, "fields": {"paciente": 103, "data": "2026-12-11", "horario": "14:15:00", "motivo": "Avaliacao inicial", "status": "agendado"}},
+  {"model": "clinica.agendamento", "pk": 104, "fields": {"paciente": 104, "data": "2026-12-15", "horario": "08:45:00", "motivo": "Exames", "status": "agendado"}},
+  {"model": "clinica.agendamento", "pk": 105, "fields": {"paciente": 105, "data": "2026-12-16", "horario": "16:15:00", "motivo": "Consulta de rotina", "status": "cancelado"}},
+  {"model": "clinica.agendamento", "pk": 106, "fields": {"paciente": 101, "data": "2026-12-18", "horario": "11:15:00", "motivo": "Retorno", "status": "agendado"}},
+  {"model": "clinica.agendamento", "pk": 107, "fields": {"paciente": 102, "data": "2026-12-25", "horario": "09:15:00", "motivo": "Teste de feriado (Natal)", "status": "agendado"}}
+]
