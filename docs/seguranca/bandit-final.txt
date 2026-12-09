@@ -1,0 +1,45 @@
+Run started:2026-12-09 04:17:17.219386+00:00
+
+Test results:
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 'senha-ficticia-teste'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: clinica\tests.py:16:23
+15	        self.usuario = get_user_model().objects.create_user(
+16	            username="teste-web", password="senha-ficticia-teste"
+17	        )
+18	        self.paciente = Paciente.objects.create(
+19	            nome="Paciente Teste", numero_contato="00000000000"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'senha-ficticia-teste'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: clinica\tests.py:30:37
+29	        self.assertRedirects(self.client.post(reverse("login"), {
+30	            "username": "teste-web", "password": "senha-ficticia-teste",
+31	        }), reverse("pacientes"))
+32	        self.assertEqual(self.client.get(reverse("relatorio")).status_code, 200)
+33	        self.assertRedirects(self.client.post(reverse("logout")), reverse("login"))
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 797
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 2
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 2
+		High: 0
+Files skipped (0):
