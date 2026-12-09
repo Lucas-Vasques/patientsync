@@ -49,6 +49,6 @@ $r.Content
 Remove-Variable token,headers,r
 ```
 
-Usar token temporário de demonstração; revogá-lo após o uso. Atualização e verificação da versão hospedada e DAST pendentes.
+Usar token temporário de demonstração fornecido por canal privado; revogá-lo após o uso.
 
 **BrasilAPI:** filtrar a agenda por `25/12/2026` e `24/12/2026`.

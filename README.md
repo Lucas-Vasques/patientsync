@@ -9,7 +9,7 @@ O PatientSync é uma aplicação web destinada a profissionais de clínica. A ve
 
 ## Estado do projeto
 
-Fase 2 — funcionalidades integradas e validadas localmente em 08/12/2026.
+Fase 2 — funcionalidades validadas localmente em 08/12/2026; evidências de segurança incorporadas em 09/12/2026.
 
 **[Abrir central da apresentação](docs/apresentacao/README.md)**
 
@@ -21,8 +21,8 @@ Fase 2 — funcionalidades integradas e validadas localmente em 08/12/2026.
 | Telas de pacientes, agenda, busca e login | Integrados; 4 testes aprovados e validação manual informada |
 | Integração externa | BrasilAPI conectada à agenda; 5 testes e demonstração local aprovados |
 | Banco de dados | SQLite; disco persistente informado na hospedagem |
-| Segurança | Bandit e pip-audit iniciais registrados; revalidação e DAST pendentes |
-| Hospedagem HTTPS | Publicação inicial informada; atualização e validação da versão consolidada pendentes |
+| Segurança | Bandit reexecutado (2 baixos em testes); pip-audit sem vulnerabilidades conhecidas; DAST passivo (0 altos, 1 médio, 3 baixos, 3 informativos); riscos remanescentes documentados |
+| Hospedagem HTTPS | Publicação HTTPS e dados fictícios informados; navegação registrada no ZAP |
 
 ## Tecnologias
 
@@ -60,6 +60,8 @@ python manage.py test
 python manage.py runserver
 ```
 
+Dados fictícios (somente em banco de demonstração novo): `python manage.py loaddata dados_demo`.
+
 Endereço local: http://127.0.0.1:8000/ — entre com a conta de demonstração criada. Para produção, definir DEBUG=False, hosts e origens confiáveis, HTTPS, chave nova, armazenamento persistente (SQLITE_PATH se necessário) e servir os arquivos estáticos coletados.
 
 Não versionar credenciais, tokens, arquivos .env ou bancos de dados. A configuração, as migrations e os 20 testes foram validados localmente em SQLite.
@@ -76,7 +78,7 @@ Na versão consolidada (commit `4f2e0cf`), foram aprovados 20 testes: 7 da API R
 python manage.py test
 ```
 
-**Aplicação publicada:** [PatientSync](https://nicolas1.pythonanywhere.com) — endereço informado pelo responsável pela hospedagem; atualização para a versão consolidada e validação pública pendentes.
+**Aplicação publicada:** [PatientSync](https://nicolas1.pythonanywhere.com) — hospedagem e dados fictícios informados pelo responsável; relatório ZAP registra navegação autenticada. A verificação independente da API e da BrasilAPI no servidor e a identificação do commit implantado permanecem pendentes.
 
 [Integração BrasilAPI](docs/integracao/brasilapi.md) · [Evidências de segurança](docs/seguranca/README.md)
 

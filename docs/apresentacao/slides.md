@@ -74,12 +74,13 @@ Filtros por período e status. Indicadores: total, agendados e cancelados. Impre
 - [PythonAnywhere — endereço informado](https://nicolas1.pythonanywhere.com).
 - HTTPS, DEBUG desativado e SQLite em armazenamento persistente, conforme informado pelo responsável.
 - Variáveis de ambiente para segredos e configurações.
-- Atualização e verificação da versão consolidada na hospedagem: pendentes.
+- Conta comum e dados fictícios carregados, conforme informado; navegação autenticada registrada no ZAP.
 
 ## 9 — Segurança
 
-- Bandit inicial: 1 achado baixo (chave no código); configuração atual por variável de ambiente.
-- pip-audit inicial: nenhuma vulnerabilidade conhecida encontrada naquela execução.
-- Revalidação SAST e DAST: pendentes.
+- Bandit: inicialmente 1 baixo (chave no código), corrigido por variável de ambiente. Revalidação: 2 baixos em senhas fictícias de testes, classificados como falsos positivos; nenhum alto ou médio.
+- pip-audit: nenhuma vulnerabilidade conhecida nas execuções registradas.
+- ZAP 2.17.1 — DAST passivo: 0 altos, 1 médio (CSP ausente), 3 baixos (HSTS, HttpOnly do cookie CSRF, nosniff) e 3 informativos.
+- Sem varredura ativa ou correções DAST comprovadas; riscos e ações recomendadas documentados.
 
 [Evidências](../seguranca/README.md)

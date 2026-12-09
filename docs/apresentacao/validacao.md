@@ -38,4 +38,4 @@ A versão anterior também foi verificada quanto a login, pacientes, agenda, rel
 
 Reprodução: `python manage.py test -v 2`, após configurar o ambiente conforme o README.
 
-Registro de execução local e verificação manual, não log de CI. Atualização e validação da hospedagem, revalidação SAST, análise de dependências e DAST permanecem pendentes.
+Registro de execução local e verificação manual, não log de CI. Evidências de segurança posteriores: [relatórios](../seguranca/README.md). A versão implantada ainda não foi identificada por commit nem verificada de forma independente.
